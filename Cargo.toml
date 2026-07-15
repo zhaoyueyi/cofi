@@ -1,0 +1,25 @@
+[package]
+name = "lofi-player"
+version = "0.1.0"
+edition = "2024"
+description = "A minimal, high-performance lo-fi music player with TUI"
+authors = ["lofi-player"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+debug = false
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[dependencies]
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+crossterm = { version = "0.28", default-features = false, features = ["windows"] }
+rodio = { version = "0.22", features = ["symphonia-mp3", "playback"], default-features = false }
+cpal = { version = "0.17", default-features = false }
+clap = { version = "4", features = ["derive", "std", "help", "usage", "error-context"], default-features = false }
