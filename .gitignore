@@ -1,0 +1,5 @@
+/target
+/audio/*.mp3
+/audio/*.wav
+/audio/*.flac
+/audio/*.ogg
